@@ -1,0 +1,11 @@
+{
+  "locale": "ja",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "typescript.locale": "ja",
+  "javascript.locale": "ja"
+}
