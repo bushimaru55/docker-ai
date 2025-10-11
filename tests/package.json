@@ -1,0 +1,24 @@
+{
+  "name": "local-llm-analysis-tests",
+  "version": "1.0.0",
+  "description": "Integration tests for Local LLM Analysis System",
+  "main": "integration-test.js",
+  "scripts": {
+    "test": "node integration-test.js",
+    "test:shell": "bash integration-test.sh",
+    "create-test-data": "node create-test-data.js"
+  },
+  "keywords": [
+    "integration-test",
+    "e2e-test",
+    "llm",
+    "ollama"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "form-data": "^4.0.4",
+    "xlsx": "^0.18.5"
+  }
+}
