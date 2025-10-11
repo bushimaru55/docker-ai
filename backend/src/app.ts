@@ -18,23 +18,23 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api/analysis', analysisRoutes);
 
 // 暫定的にDB接続を無効化
-console.log('Database connection skipped (temporary)');
+console.log('データベース接続をスキップしました（一時的）');
 
 // サーバーの起動
 app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+  console.log(`サーバーがポート${port}で起動しました`);
 });
 
 // データベース接続の初期化（暫定的に無効化）
 // AppDataSource.initialize()
 //   .then(() => {
-//     console.log('Database connection initialized');
+//     console.log('データベース接続を初期化しました');
     
 //     // サーバーの起動
 //     app.listen(port, () => {
-//       console.log(`Server is running on port ${port}`);
+//       console.log(`サーバーがポート${port}で起動しました`);
 //     });
 //   })
 //   .catch((error: Error) => {
-//     console.error('Error during Data Source initialization:', error);
+//     console.error('データソース初期化中にエラーが発生しました:', error);
 //   }); 

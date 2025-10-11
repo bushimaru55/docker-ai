@@ -16,7 +16,7 @@ interface AnalysisResultProps {
 }
 
 export default function AnalysisResult({ result }: AnalysisResultProps) {
-  console.log('[DEBUG] AnalysisResult received:', {
+  console.log('[デバッグ] AnalysisResult 受信:', {
     hasText: !!result.text,
     textLength: result.text?.length || 0,
     hasGraphs: !!result.graphs,

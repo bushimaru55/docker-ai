@@ -13,7 +13,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
 
   const handleFileUpload = (file: File) => {
-    console.log(`[DEBUG] ${new Date().toISOString()} - File uploaded:`, {
+    console.log(`[デバッグ] ${new Date().toISOString()} - ファイルアップロード完了:`, {
       name: file.name,
       size: file.size,
       type: file.type
@@ -23,24 +23,24 @@ export default function Home() {
 
   const handlePromptSubmit = async (prompt: string) => {
     const startTime = Date.now();
-    console.log(`[DEBUG] ${new Date().toISOString()} - handlePromptSubmit called with:`, { 
+    console.log(`[デバッグ] ${new Date().toISOString()} - プロンプト送信処理開始:`, { 
       prompt: prompt.substring(0, 100) + (prompt.length > 100 ? '...' : ''),
       hasFile: !!file,
       fileName: file?.name 
     });
     
     if (!file) {
-      console.log(`[DEBUG] ${new Date().toISOString()} - No file selected, returning early`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - ファイル未選択のため処理中断`);
       return;
     }
     
-    console.log(`[DEBUG] ${new Date().toISOString()} - Starting analysis...`);
+    console.log(`[デバッグ] ${new Date().toISOString()} - 分析処理開始...`);
     setLoading(true);
     
     // タイムアウト設定（5分）
     const controller = new AbortController();
     const timeoutId = setTimeout(() => {
-      console.error(`[ERROR] ${new Date().toISOString()} - Request timeout after 5 minutes`);
+      console.error(`[エラー] ${new Date().toISOString()} - リクエストタイムアウト（5分経過）`);
       controller.abort();
     }, 5 * 60 * 1000);
     
@@ -49,7 +49,7 @@ export default function Home() {
       formData.append('file', file);
       formData.append('prompt', prompt);
       
-      console.log(`[DEBUG] ${new Date().toISOString()} - FormData prepared, sending request to: http://localhost:3001/api/analysis/analyze`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - FormData準備完了、リクエスト送信先: http://localhost:3001/api/analysis/analyze`);
       
       const response = await fetch('http://localhost:3001/api/analysis/analyze', {
         method: 'POST',
@@ -58,7 +58,7 @@ export default function Home() {
       });
 
       clearTimeout(timeoutId);
-      console.log(`[DEBUG] ${new Date().toISOString()} - Response received:`, {
+      console.log(`[デバッグ] ${new Date().toISOString()} - レスポンス受信完了:`, {
         status: response.status,
         statusText: response.statusText,
         ok: response.ok,
@@ -66,12 +66,12 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
       }
 
-      console.log(`[DEBUG] ${new Date().toISOString()} - Starting response JSON parsing...`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - レスポンスJSON解析開始...`);
       const data = await response.json();
-      console.log(`[DEBUG] ${new Date().toISOString()} - Response data parsed successfully:`, {
+      console.log(`[デバッグ] ${new Date().toISOString()} - レスポンスデータ解析成功:`, {
         hasId: !!data.id,
         hasTitle: !!data.title,
         hasResultText: !!data.resultText,
@@ -87,7 +87,7 @@ export default function Home() {
         graphs: data.graphsData || []
       };
       
-      console.log(`[DEBUG] ${new Date().toISOString()} - Transformed result:`, {
+      console.log(`[デバッグ] ${new Date().toISOString()} - 結果データ変換完了:`, {
         originalResultText: data.resultText,
         transformedText: transformedResult.text,
         textLength: transformedResult.text.length,
@@ -96,24 +96,24 @@ export default function Home() {
       });
       
       setResult(transformedResult);
-      console.log(`[DEBUG] ${new Date().toISOString()} - Result state updated successfully`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - 結果ステート更新成功`);
     } catch (error) {
       clearTimeout(timeoutId);
       if (error instanceof Error) {
         if (error.name === 'AbortError') {
-          console.error(`[ERROR] ${new Date().toISOString()} - Request was aborted due to timeout`);
+          console.error(`[エラー] ${new Date().toISOString()} - タイムアウトによりリクエストが中断されました`);
         } else {
-          console.error(`[ERROR] ${new Date().toISOString()} - Analysis failed:`, {
+          console.error(`[エラー] ${new Date().toISOString()} - 分析処理失敗:`, {
             name: error.name,
             message: error.message,
             stack: error.stack
           });
         }
       } else {
-        console.error(`[ERROR] ${new Date().toISOString()} - Analysis failed with unknown error:`, error);
+        console.error(`[エラー] ${new Date().toISOString()} - 不明なエラーにより分析失敗:`, error);
       }
     } finally {
-      console.log(`[DEBUG] ${new Date().toISOString()} - Setting loading to false. Total time: ${Date.now() - startTime}ms`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - ローディング状態解除. 合計処理時間: ${Date.now() - startTime}ms`);
       setLoading(false);
     }
   };

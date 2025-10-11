@@ -24,12 +24,12 @@ export class OllamaService {
 
   public async analyze(data: any[], prompt: string): Promise<any> {
     const startTime = Date.now();
-    console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Starting analysis`);
+    console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: 分析開始`);
     
     // データを制限してパフォーマンスを向上
     const MAX_ROWS = 3; // さらに少なくして確実性を向上
     const limitedData = data.slice(0, MAX_ROWS);
-    console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Data limited to ${MAX_ROWS} rows`);
+    console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: データを${MAX_ROWS}行に制限しました`);
     
     // 非常にシンプルなプロンプトに変更
     const analysisPrompt = `以下のデータを分析してください：
@@ -50,11 +50,11 @@ ${JSON.stringify(limitedData, null, 2)}
   }]
 }`;
 
-    console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Prompt length: ${analysisPrompt.length} characters`);
+    console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: プロンプト長: ${analysisPrompt.length}文字`);
 
     try {
       const TIMEOUT = 120000; // 2分
-      console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Sending request to ${OLLAMA_API_URL}/api/generate with ${TIMEOUT}ms timeout`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: リクエスト送信先 ${OLLAMA_API_URL}/api/generate、タイムアウト: ${TIMEOUT}ms`);
       
       const response = await axios.post(`${OLLAMA_API_URL}/api/generate`, {
         model: 'llama3.2:1b',
@@ -74,32 +74,32 @@ ${JSON.stringify(limitedData, null, 2)}
       });
 
       const responseData = response.data as { response: string };
-      console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Response received. Status: ${response.status}, Response length: ${responseData.response?.length || 0}`);
-      console.log(`[DEBUG] ${new Date().toISOString()} - OllamaService: Processing time: ${Date.now() - startTime}ms`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: レスポンス受信完了. ステータス: ${response.status}, レスポンス長: ${responseData.response?.length || 0}`);
+      console.log(`[デバッグ] ${new Date().toISOString()} - OllamaService: 処理時間: ${Date.now() - startTime}ms`);
       
       return responseData.response;
     } catch (error: any) {
-      console.error(`[ERROR] ${new Date().toISOString()} - OllamaService: Analysis failed after ${Date.now() - startTime}ms`);
+      console.error(`[エラー] ${new Date().toISOString()} - OllamaService: 分析が失敗しました。経過時間: ${Date.now() - startTime}ms`);
       
       if (error?.isAxiosError || error?.response || error?.request) {
         if (error.code === 'ECONNABORTED') {
-          console.error(`[ERROR] ${new Date().toISOString()} - OllamaService: Request timeout`);
-          throw new Error('Ollama analysis timed out after 2 minutes');
+          console.error(`[エラー] ${new Date().toISOString()} - OllamaService: リクエストタイムアウト`);
+          throw new Error('Ollama分析が2分後にタイムアウトしました');
         } else if (error.response) {
-          console.error(`[ERROR] ${new Date().toISOString()} - OllamaService: HTTP error:`, {
+          console.error(`[エラー] ${new Date().toISOString()} - OllamaService: HTTPエラー:`, {
             status: error.response.status,
             statusText: error.response.statusText,
             data: error.response.data
           });
-          throw new Error(`Ollama API error: ${error.response.status} ${error.response.statusText}`);
+          throw new Error(`Ollama APIエラー: ${error.response.status} ${error.response.statusText}`);
         } else if (error.request) {
-          console.error(`[ERROR] ${new Date().toISOString()} - OllamaService: Network error - no response received`);
-          throw new Error('Failed to connect to Ollama service');
+          console.error(`[エラー] ${new Date().toISOString()} - OllamaService: ネットワークエラー - レスポンス未受信`);
+          throw new Error('Ollamaサービスへの接続に失敗しました');
         }
       }
       
-      console.error(`[ERROR] ${new Date().toISOString()} - OllamaService: Unknown error:`, error);
-      throw new Error('Failed to analyze data with Ollama');
+      console.error(`[エラー] ${new Date().toISOString()} - OllamaService: 不明なエラー:`, error);
+      throw new Error('Ollamaによるデータ分析に失敗しました');
     }
   }
 }
