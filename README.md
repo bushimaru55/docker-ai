@@ -52,6 +52,36 @@ npm install
 npm run dev
 ```
 
+## テスト
+
+### 連携テストの実行
+
+システム全体の連携テストを実行するには、以下の手順に従ってください。
+
+#### 前提条件
+- Docker環境が起動していること
+- Ollamaモデル（llama3.2:1b）がインストールされていること
+
+#### モデルのインストール
+```bash
+docker exec -it $(docker ps -q -f name=ollama) ollama pull llama3.2:1b
+```
+
+#### テスト実行（方法1: Bashスクリプト）
+```bash
+cd tests
+./integration-test.sh
+```
+
+#### テスト実行（方法2: Node.js）
+```bash
+cd tests
+npm install
+npm test
+```
+
+詳細なテスト手順とトラブルシューティングについては、[tests/README.md](tests/README.md) を参照してください。
+
 ## ライセンス
 
 MIT License 
